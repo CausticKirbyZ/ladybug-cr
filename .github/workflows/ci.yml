@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  spec:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: crystal-lang/install-crystal@v1
+        with:
+          crystal: 1.22.3
+      - name: Install Ladybug library and development header
+        working-directory: ${{ runner.temp }}
+        run: |
+          archive=liblbug-linux-x86_64.tar.gz
+          curl -fsSL --retry 3 "https://github.com/LadybugDB/ladybug/releases/download/v0.24.1/$archive" -o "$archive"
+          echo "a9bf7cebb2f6e8f4c2429792dca31c425dba85e6dbe47bad4491e934b96794da  $archive" | sha256sum --check
+          tar -xzf "$archive" --wildcards 'liblbug.so*' lbug.h
+          sudo install -m 644 lbug.h /usr/local/include/
+          sudo cp -a liblbug.so* /usr/local/lib/
+          sudo ldconfig
+      - name: Run Crystal specs
+        run: crystal spec

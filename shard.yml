@@ -1,0 +1,11 @@
+name: ladybug-cr
+version: 0.1.0
+description: Embedded Ladybug graph databases and typed Cypher results for Crystal
+repository: https://github.com/CausticKirbyZ/ladybug-cr
+
+authors:
+  - CausticKirby-Z
+
+crystal: '>= 1.22.3'
+
+license: MIT
